@@ -15,7 +15,7 @@ export const dirOf = (lang: string): 'rtl' | 'ltr' => (RTL_LANGS.includes(lang.s
 type Dict = Record<string, string>
 const ko: Dict = {
   language: '언어',
-  headline: '규칙 한 줄을 바꾸면,\n이 방의 휴대폰이 켜졌다 꺼져요',
+  headline: '인스타 ‘친한 친구’처럼,\n규칙 하나가 누구 폰이 보일지 정해요',
   sub: '점 하나가 이 방의 휴대폰 한 대예요. 밝으면 규칙을 통과한 폰, 어두우면 가려진 폰이에요.',
   rule: '지금 규칙',
   count: '{n} / {m}대가 켜져 있어요',
@@ -44,7 +44,7 @@ const ko: Dict = {
 }
 const en: Dict = {
   language: 'Language',
-  headline: 'Change one rule,\nand the phones in this room light up or go dark',
+  headline: 'Like Instagram Close Friends,\none rule decides whose phone you can see',
   sub: 'Each dot is one phone in this room. Bright means it passes the rule. Dark means it is hidden.',
   rule: 'Current rule',
   count: '{n} / {m} phones are on',
@@ -73,7 +73,7 @@ const en: Dict = {
 }
 const ja: Dict = {
   language: '言語',
-  headline: 'ルールを1行変えると、\nこの部屋のスマホが点いたり消えたりします',
+  headline: 'インスタの「親しい友達」のように、\nルール1つで誰のスマホが見えるかが決まります',
   sub: '点1つがこの部屋のスマホ1台です。明るい点はルールを通過、暗い点は隠された状態です。',
   rule: '今のルール',
   count: '{n} / {m}台が点灯中',
@@ -102,7 +102,7 @@ const ja: Dict = {
 }
 const es: Dict = {
   language: 'Idioma',
-  headline: 'Cambia una regla\ny los teléfonos de esta sala se encienden o se apagan',
+  headline: 'Como Mejores amigos de Instagram,\nuna regla decide qué teléfonos se ven',
   sub: 'Cada punto es un teléfono de esta sala. Brillante: cumple la regla. Oscuro: está oculto.',
   rule: 'Regla actual',
   count: '{n} / {m} teléfonos encendidos',
@@ -131,7 +131,7 @@ const es: Dict = {
 }
 const zh: Dict = {
   language: '语言',
-  headline: '改一条规则，\n这个房间里的手机就会亮起或变暗',
+  headline: '就像 Instagram 的“密友”，\n一条规则决定谁的手机能被看见',
   sub: '每个点代表这个房间里的一部手机。亮表示通过了规则，暗表示被隐藏。',
   rule: '当前规则',
   count: '{n} / {m} 部手机亮着',
@@ -160,7 +160,7 @@ const zh: Dict = {
 }
 const fr: Dict = {
   language: 'Langue',
-  headline: 'Changez une règle,\net les téléphones de cette salle s’allument ou s’éteignent',
+  headline: 'Comme Amis proches sur Instagram,\nune règle décide quels téléphones on voit',
   sub: 'Chaque point est un téléphone de cette salle. Lumineux : il respecte la règle. Sombre : il est masqué.',
   rule: 'Règle actuelle',
   count: '{n} / {m} téléphones allumés',
