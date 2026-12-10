@@ -5,11 +5,11 @@ export const COLOR_KO: Record<Color, string> = { black: '검정', white: '하양
 
 export type Policy = { name: string; label: string; using: string; test: (c: Color) => boolean }
 export const POLICIES: Policy[] = [
-  { name: 'all', label: '모두 보임', using: 'true', test: () => true },
-  { name: 'black', label: '검정만', using: "color = 'black'", test: (c: Color) => c === 'black' },
-  { name: 'not_black', label: '검정만 빼고', using: "color <> 'black'", test: (c: Color) => c !== 'black' },
-  { name: 'blue_red', label: '파랑과 빨강', using: "color in ('blue','red')", test: (c: Color) => c === 'blue' || c === 'red' },
-  { name: 'none', label: '아무도 안 보임', using: 'false', test: () => false },
+  { name: 'all', label: 'all', using: 'true', test: () => true },
+  { name: 'black', label: 'blk', using: "color = 'black'", test: (c: Color) => c === 'black' },
+  { name: 'not_black', label: 'not_black', using: "color <> 'black'", test: (c: Color) => c !== 'black' },
+  { name: 'blue_red', label: 'blue_red', using: "color in ('blue','red')", test: (c: Color) => c === 'blue' || c === 'red' },
+  { name: 'none', label: 'none', using: 'false', test: () => false },
 ]
 
 export const sqlLine = (using: string) =>
