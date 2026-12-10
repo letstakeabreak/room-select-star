@@ -5,7 +5,7 @@ body { margin:0; background:var(--bg); color:var(--fg); }
 .wrap.stage { max-width: 1200px; }
 .title { font-size: clamp(28px, 6vw, 44px); letter-spacing:-0.02em; margin: 8px 0 8px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
 .sub { color:var(--mut); line-height:1.6; margin: 0 0 20px; }
-.sql { display:block; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 14px; background:#12161b; border:1px solid #232a33; color:var(--g); padding:12px 14px; border-radius:8px; margin: 0 auto 20px; overflow-x:auto; text-align:left; }
+.sql { display:block; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 14px; background:#12161b; border:1px solid #232a33; color:var(--g); padding:12px 14px; border-radius:8px; margin: 0 auto 20px; overflow-x:auto; text-align:left; direction:ltr; }
 .sql.big { font-size: clamp(16px, 2.2vw, 28px); padding: 18px 22px; }
 .dots { display:grid; grid-template-columns: repeat(10, 1fr); gap: 10px; max-width: 520px; margin: 0 auto 16px; }
 .stage .dots { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); max-width: 1000px; gap: 12px; }
@@ -28,9 +28,9 @@ body { margin:0; background:var(--bg); color:var(--fg); }
 .qrbox { margin-top: 24px; } .qrbox img { background:#fff; padding:8px; border-radius:10px; } .qrbox p { color: var(--mut); font-size: 14px; }
 .headline { font-size: clamp(26px, 6vw, 42px); line-height: 1.25; letter-spacing: -0.02em; margin: 8px 0 14px; }
 .rule { font-size: 18px; margin: 0 0 14px; } .rule b { color: var(--g); }
-.lang { display:flex; gap:6px; justify-content:flex-end; margin-bottom:6px; }
+.lang { display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; margin-bottom:6px; }
 .lbtn { background:transparent; color:var(--mut); border:1px solid #2a323c; border-radius:999px; padding:4px 10px; font-size:12px; cursor:pointer; }
 .lbtn.on { color:var(--fg); border-color:var(--g); }
-.tutorial { text-align:left; background:#12161b; border:1px solid #232a33; border-radius:12px; padding:16px 20px; margin-top:28px; }
+.tutorial { text-align:start; background:#12161b; border:1px solid #232a33; border-radius:12px; padding:16px 20px; margin-top:28px; }
 .tutorial h2 { font-size:16px; margin:0 0 8px; color:var(--g); }
-.tutorial ol { margin:0; padding-left:20px; color:var(--fg); line-height:1.7; font-size:14px; }
+.tutorial ol { margin:0; padding-inline-start:20px; color:var(--fg); line-height:1.7; font-size:14px; }
