@@ -14,6 +14,7 @@ export const dirOf = (lang: string): 'rtl' | 'ltr' => (RTL_LANGS.includes(lang.s
 
 type Dict = Record<string, string>
 const ko: Dict = {
+  language: '언어',
   headline: '규칙 한 줄을 바꾸면,\n이 방의 휴대폰이 켜졌다 꺼져요',
   sub: '점 하나가 이 방에 있는 휴대폰 한 대예요. 밝은 점은 규칙을 통과해서 자기 정보를 볼 수 있는 휴대폰이고, 어두운 점은 가려진 휴대폰이에요.',
   rule: '지금 규칙',
@@ -36,6 +37,7 @@ const ko: Dict = {
   all: '모두 보임', blk: '검정만', not_black: '검정만 빼고', blue_red: '파랑과 빨강', none: '아무도 안 보임',
 }
 const en: Dict = {
+  language: 'Language',
   headline: 'Change one rule,\nand the phones in this room light up or go dark',
   sub: 'Each dot is one phone in this room. A bright dot passes the rule and can read its own row. A dark dot is hidden.',
   rule: 'Current rule',
@@ -58,6 +60,7 @@ const en: Dict = {
   all: 'Everyone', blk: 'Black only', not_black: 'Everyone but black', blue_red: 'Blue and red', none: 'Nobody',
 }
 const ja: Dict = {
+  language: '言語',
   headline: 'ルールを1行変えると、\nこの部屋のスマホが点いたり消えたりします',
   sub: '点1つがこの部屋のスマホ1台です。明るい点はルールを通過して自分の情報を見られるスマホ、暗い点は隠されたスマホです。',
   rule: '今のルール',
@@ -80,6 +83,7 @@ const ja: Dict = {
   all: '全員', blk: '黒のみ', not_black: '黒以外', blue_red: '青と赤', none: '誰も見えない',
 }
 const es: Dict = {
+  language: 'Idioma',
   headline: 'Cambia una regla\ny los teléfonos de esta sala se encienden o se apagan',
   sub: 'Cada punto es un teléfono de esta sala. Un punto brillante cumple la regla y puede leer su propia fila. Un punto oscuro queda oculto.',
   rule: 'Regla actual',
@@ -102,6 +106,7 @@ const es: Dict = {
   all: 'Todos', blk: 'Solo negro', not_black: 'Todos menos negro', blue_red: 'Azul y rojo', none: 'Nadie',
 }
 const zh: Dict = {
+  language: '语言',
   headline: '改一条规则，\n这个房间里的手机就会亮起或变暗',
   sub: '每个点代表这个房间里的一部手机。亮的点通过了规则，可以读取自己的那一行；暗的点则被隐藏。',
   rule: '当前规则',
@@ -124,6 +129,7 @@ const zh: Dict = {
   all: '所有人', blk: '仅黑色', not_black: '除黑色外', blue_red: '蓝色和红色', none: '没有人',
 }
 const fr: Dict = {
+  language: 'Langue',
   headline: 'Changez une règle,\net les téléphones de cette salle s’allument ou s’éteignent',
   sub: 'Chaque point est un téléphone de cette salle. Un point lumineux respecte la règle et peut lire sa propre ligne. Un point sombre est masqué.',
   rule: 'Règle actuelle',
