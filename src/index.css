@@ -79,3 +79,11 @@ body { margin:0; background:var(--bg); color:var(--fg); }
 .btn.share { background: transparent; color: var(--fg); border: 2px solid #3a434e; margin: 12px 0 0 8px; font: inherit; font-weight: 700; cursor: pointer; }
 .toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--fg); color: #0b0d10; font-weight: 700; padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
 .toast.show { opacity: 1; }
+html, body { overflow-x: hidden; }
+#root, .wrap, .phone { max-width: 100%; box-sizing: border-box; }
+.wrap, .phone { overflow-wrap: anywhere; }
+.phone.checking .lamp { opacity: 0.4; }
+@media (max-width: 420px) {
+  .lang { gap: 4px; flex-wrap: nowrap; justify-content: center; }
+  .lbtn { min-width: 40px; padding: 6px 8px; font-size: 13px; flex: 0 1 auto; }
+}
