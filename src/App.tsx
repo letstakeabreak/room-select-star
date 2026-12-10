@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import QRCode from 'qrcode'
 import { supabase, hasBackend } from './supabase'
 import { COLORS, COLOR_HEX, POLICIES, sqlLine, type Color, type Policy } from './policies'
-import { LANGS, useLang } from './i18n'
+import { LANGS, useLang, type Lang } from './i18n'
 
 function useHash() {
   const [h, setH] = useState(window.location.hash)
@@ -16,11 +16,11 @@ function useHash() {
 
 const SIM_COLORS: Color[] = Array.from({ length: 40 }, (_, i) => COLORS[(i * 7 + (i >> 2)) % 4])
 
-function LangSwitch({ lang, setLang }: { lang: string; setLang: (l: 'ko' | 'en' | 'ja') => void }) {
+function LangSwitch({ lang, setLang }: { lang: string; setLang: (l: Lang) => void }) {
   return (
     <div className="lang">
       {LANGS.map((l) => (
-        <button key={l.id} className={l.id === lang ? 'lbtn on' : 'lbtn'} onClick={() => setLang(l.id)}>{l.label}</button>
+        <button key={l.id} lang={l.id} className={l.id === lang ? 'lbtn on' : 'lbtn'} onClick={() => setLang(l.id)}>{l.label}</button>
       ))}
     </div>
   )
