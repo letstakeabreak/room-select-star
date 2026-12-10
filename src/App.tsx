@@ -151,6 +151,7 @@ function Join() {
       <span className="lamp" aria-hidden="true" />
       <div role="status" aria-live="polite"><h1>{lit ? t('seen') : t('hidden')}</h1></div>
       <p>{t('colorLine', { c: t(color), p: t(policy.label) })}</p>
+      <VoteCta t={t} />
     </main>
   )
 }
