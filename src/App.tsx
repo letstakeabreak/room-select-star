@@ -39,8 +39,8 @@ function Landing() {
       <p className="sub">이 방의 휴대폰은 명단의 한 줄입니다. 규칙 한 줄을 바꾸면 켜지는 휴대폰이 바뀝니다.</p>
       <code className="sql">{sqlLine(p.using)}</code>
       <Dots items={items} />
-      <p className="count">{items.filter((d) => d.lit).length} / {items.length}대가 읽을 수 있음</p>
-      <a className="btn" href="#/join">내 휴대폰도 이 방에 넣기</a>
+      <p className="count" aria-live="polite">{items.filter((d) => d.lit).length} / {items.length}대가 읽을 수 있음</p>
+      <a className="btn" href="#/join" aria-label="휴대폰으로 이 방에 들어가기">내 휴대폰도 이 방에 넣기</a>
       <p className="note">위 화면은 연출용 모의 데이터입니다. 직접 들어오면 진짜 행이 됩니다.</p>
     </main>
   )
