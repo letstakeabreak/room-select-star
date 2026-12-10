@@ -66,3 +66,4 @@ grant select on public.room_state to anon, authenticated;
 grant select on public.people to authenticated;
 
 alter publication supabase_realtime add table public.room_state;
+-- 정책 식은 apply_policy 안의 허용 목록에서만 고를 수 있어 SQL 주입이 불가능합니다.
