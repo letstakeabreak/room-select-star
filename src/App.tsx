@@ -47,6 +47,40 @@ function VoteCta({ t }: { t: (k: string) => string }) {
   )
 }
 
+function ShareButton({ t }: { t: (k: string) => string }) {
+  const [toast, setToast] = useState('')
+  useEffect(() => {
+    if (!toast) return
+    const tm = setTimeout(() => setToast(''), 2200)
+    return () => clearTimeout(tm)
+  }, [toast])
+  const share = async () => {
+    const url = window.location.href
+    const text = t('shareText')
+    if (navigator.share) {
+      try { await navigator.share({ title: document.title, text, url }) } catch { /* cancelled */ }
+      return
+    }
+    try {
+      await navigator.clipboard.writeText(`${text} ${url}`)
+    } catch {
+      const ta = document.createElement('textarea')
+      ta.value = `${text} ${url}`
+      document.body.appendChild(ta)
+      ta.select()
+      document.execCommand('copy')
+      ta.remove()
+    }
+    setToast(t('copied'))
+  }
+  return (
+    <>
+      <button type="button" className="btn share" onClick={share}>{t('share')}</button>
+      <div className={toast ? 'toast show' : 'toast'} role="status" aria-live="polite">{toast}</div>
+    </>
+  )
+}
+
 function Landing() {
   const { lang, setLang, t } = useLang()
   const [i, setI] = useState(0)
@@ -68,6 +102,7 @@ function Landing() {
       <p className="note">{t('sqlnote')}</p>
       <VoteCta t={t} />
       <a className="btn secondary" href="#/join">{t('join')}</a>
+      <ShareButton t={t} />
       <p className="note">{t('mock')}</p>
       <section className="tutorial">
         <h2>{t('tutTitle')}</h2>
