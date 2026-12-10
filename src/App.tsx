@@ -109,8 +109,13 @@ function Join() {
   useEffect(() => {
     if (!color) return
     const ch = supabase.channel('room_state').on('postgres_changes', { event: '*', schema: 'public', table: 'room_state' }, refresh).subscribe()
+    // Realtime Presence: this phone announces itself to the stage. Broadcast: the stage tells phones to refresh at once.
+    const live = supabase.channel('room-live', { config: { broadcast: { self: false } } })
+    live.on('broadcast', { event: 'policy' }, refresh).subscribe(async (status) => {
+      if (status === 'SUBSCRIBED') await live.track({ color, at: Date.now() })
+    })
     const t = setInterval(refresh, 3000)
-    return () => { supabase.removeChannel(ch); clearInterval(t) }
+    return () => { supabase.removeChannel(ch); supabase.removeChannel(live); clearInterval(t) }
   }, [color])
 
   if (!color) {
@@ -154,16 +159,21 @@ function Stage() {
     const { data: rs } = await supabase.from('room_state').select('policy').eq('id', 1).single()
     if (rs) setPolicy(POLICIES.find((p) => p.name === rs.policy) ?? POLICIES[0])
   }
+  const [livePhones, setLivePhones] = useState(0)
+  const [liveCh] = useState(() => supabase.channel('room-live', { config: { broadcast: { self: false } } }))
   useEffect(() => {
     refresh()
-    const t = setInterval(refresh, 1000)
-    return () => clearInterval(t)
+    const t = setInterval(refresh, 2000)
+    const dbCh = supabase.channel('stage_room_state').on('postgres_changes', { event: '*', schema: 'public', table: 'room_state' }, refresh).subscribe()
+    liveCh.on('presence', { event: 'sync' }, () => setLivePhones(Object.keys(liveCh.presenceState()).length)).subscribe()
+    return () => { clearInterval(t); supabase.removeChannel(dbCh); supabase.removeChannel(liveCh) }
   }, [])
 
   const apply = async (name: string) => {
     setErr('')
     const { error } = await supabase.rpc('apply_policy', { p_name: name, p_pass: pass })
     if (error) setErr(error.message)
+    else liveCh.send({ type: 'broadcast', event: 'policy', payload: { name } })
     refresh()
   }
 
@@ -173,6 +183,7 @@ function Stage() {
       <code className="sql big">{sqlLine(policy.using)}</code>
       <Dots items={rows} />
       <p className="count big">{t('conn', { m: rows.length, n: rows.filter((r) => r.lit).length })}</p>
+      <p className="count">{t('live', { n: livePhones })}</p>
       <div className="buttons">
         {POLICIES.map((p) => (
           <button key={p.name} className={p.name === policy.name ? 'pbtn on' : 'pbtn'} onClick={() => apply(p.name)}>{t(p.label)}</button>
