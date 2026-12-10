@@ -10,7 +10,7 @@ export const LANGS: { id: Lang; label: string }[] = [
 type Dict = Record<string, string>
 const ko: Dict = {
   headline: '규칙 한 줄을 바꾸면,\n이 방의 휴대폰이 켜졌다 꺼져요',
-  sub: '점 하나가 이 방에 있는 휴대폰 한 대예요. 밝은 점은 규칙을 통과해서 자기 정보를 볼 수 있는 휴대폰이고, 어두운 점은 가려진 휴대폰이에요.',
+  sub: '점 하나가 이 방의 휴대폰 한 대예요. 밝으면 규칙을 통과한 폰, 어두우면 가려진 폰이에요.',
   rule: '지금 규칙',
   count: '{n} / {m}대가 켜져 있어요',
   sqlnote: '위 한 줄이 Supabase의 RLS(행 단위 보안) 정책이에요. 이 줄만 바꾸면 앱 코드는 그대로인데 누가 무엇을 볼 수 있는지가 바뀌어요.',
@@ -32,7 +32,7 @@ const ko: Dict = {
 }
 const en: Dict = {
   headline: 'Change one rule,\nand the phones in this room light up or go dark',
-  sub: 'Each dot is one phone in this room. A bright dot passes the rule and can read its own row. A dark dot is hidden.',
+  sub: 'Each dot is one phone in this room. Bright means it passes the rule. Dark means it is hidden.',
   rule: 'Current rule',
   count: '{n} / {m} phones are on',
   sqlnote: 'That single line is a Supabase RLS (row level security) policy. Change only this line and the app code stays the same, but who can see what changes.',
@@ -54,7 +54,7 @@ const en: Dict = {
 }
 const ja: Dict = {
   headline: 'ルールを1行変えると、\nこの部屋のスマホが点いたり消えたりします',
-  sub: '点1つがこの部屋のスマホ1台です。明るい点はルールを通過して自分の情報を見られるスマホ、暗い点は隠されたスマホです。',
+  sub: '点1つがこの部屋のスマホ1台です。明るい点はルールを通過、暗い点は隠された状態です。',
   rule: '今のルール',
   count: '{n} / {m}台が点灯中',
   sqlnote: '上の1行がSupabaseのRLS(行レベルセキュリティ)ポリシーです。この行だけを変えると、アプリのコードはそのままで誰が何を見られるかが変わります。',
