@@ -25,3 +25,4 @@ body { margin:0; background:var(--bg); color:var(--fg); }
 .pbtn { background:#12161b; color:var(--fg); border:1px solid #2a323c; padding:14px 20px; border-radius:10px; font-size:18px; cursor:pointer; }
 .pbtn.on { background:var(--g); color:#06210f; border-color:var(--g); font-weight:700; }
 .err { color:#ff8a8a; font-size:13px; }
+.qrbox { margin-top: 24px; } .qrbox img { background:#fff; padding:8px; border-radius:10px; } .qrbox p { color: var(--mut); font-size: 14px; }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import QRCode from 'qrcode'
 import { supabase, hasBackend } from './supabase'
 import { COLORS, COLOR_HEX, COLOR_KO, POLICIES, sqlLine, type Color, type Policy } from './policies'
 
@@ -112,6 +113,10 @@ function Stage() {
   const [rows, setRows] = useState<{ color: Color; lit: boolean }[]>([])
   const [policy, setPolicy] = useState<Policy>(POLICIES[0])
   const [err, setErr] = useState('')
+  const [qr, setQr] = useState('')
+  useEffect(() => {
+    QRCode.toDataURL(window.location.origin + '/#/join', { margin: 1, width: 180 }).then(setQr)
+  }, [])
 
   const refresh = async () => {
     const { data } = await supabase.rpc('room_status')
@@ -142,6 +147,7 @@ function Stage() {
           <button key={p.name} className={p.name === policy.name ? 'pbtn on' : 'pbtn'} onClick={() => apply(p.name)}>{p.label}</button>
         ))}
       </div>
+      {qr && <div className="qrbox"><img src={qr} alt="join QR" /><p>휴대폰으로 스캔해서 이 방에 들어오세요</p></div>}
       {err && <p className="err">{err}</p>}
     </main>
   )
