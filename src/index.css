@@ -68,3 +68,7 @@ body { margin:0; background:var(--bg); color:var(--fg); }
 :focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; border-radius: 8px; }
 .phone.lit :focus-visible { outline-color: var(--on); }
 .btn:focus-visible, .swatch:focus-visible, .pbtn:focus-visible, .lbtn:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
+.vote { margin: 20px 0 8px; }
+.btn.vote-btn { font-size: 20px; padding: 16px 28px; min-height: 56px; box-sizing: border-box; box-shadow: 0 6px 24px rgba(62, 207, 142, 0.35); }
+.vote-help { color: var(--fg); font-size: 14px; line-height: 1.5; margin: 10px 0 0; }
+.btn.secondary { background: transparent; color: var(--fg); border: 2px solid var(--g); margin-top: 12px; }

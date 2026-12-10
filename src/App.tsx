@@ -36,6 +36,17 @@ function Dots({ items, label }: { items: { color: Color; lit: boolean }[]; label
   )
 }
 
+const VOTE_URL = 'https://supabase.com/builderday/city/seoul'
+
+function VoteCta({ t }: { t: (k: string) => string }) {
+  return (
+    <div className="vote">
+      <a className="btn vote-btn" href={VOTE_URL} target="_blank" rel="noopener noreferrer">{t('vote')}</a>
+      <p className="vote-help">{t('voteHelp')}</p>
+    </div>
+  )
+}
+
 function Landing() {
   const { lang, setLang, t } = useLang()
   const [i, setI] = useState(0)
@@ -55,7 +66,8 @@ function Landing() {
       <p className="count" aria-live="polite">{t('count', { n: items.filter((d) => d.lit).length, m: items.length })}</p>
       <code className="sql" dir="ltr">{sqlLine(p.using)}</code>
       <p className="note">{t('sqlnote')}</p>
-      <a className="btn" href="#/join">{t('join')}</a>
+      <VoteCta t={t} />
+      <a className="btn secondary" href="#/join">{t('join')}</a>
       <p className="note">{t('mock')}</p>
       <section className="tutorial">
         <h2>{t('tutTitle')}</h2>
