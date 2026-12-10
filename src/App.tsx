@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import QRCode from 'qrcode'
 import { supabase, hasBackend } from './supabase'
-import { COLORS, COLOR_HEX, COLOR_KO, POLICIES, sqlLine, type Color, type Policy } from './policies'
+import { COLORS, COLOR_HEX, POLICIES, sqlLine, type Color, type Policy } from './policies'
+import { LANGS, useLang } from './i18n'
 
 function useHash() {
   const [h, setH] = useState(window.location.hash)
@@ -15,6 +16,16 @@ function useHash() {
 
 const SIM_COLORS: Color[] = Array.from({ length: 40 }, (_, i) => COLORS[(i * 7 + (i >> 2)) % 4])
 
+function LangSwitch({ lang, setLang }: { lang: string; setLang: (l: 'ko' | 'en' | 'ja') => void }) {
+  return (
+    <div className="lang">
+      {LANGS.map((l) => (
+        <button key={l.id} className={l.id === lang ? 'lbtn on' : 'lbtn'} onClick={() => setLang(l.id)}>{l.label}</button>
+      ))}
+    </div>
+  )
+}
+
 function Dots({ items }: { items: { color: Color; lit: boolean }[] }) {
   return (
     <div className="dots">
@@ -26,29 +37,40 @@ function Dots({ items }: { items: { color: Color; lit: boolean }[] }) {
 }
 
 function Landing() {
+  const { lang, setLang, t } = useLang()
   const [i, setI] = useState(0)
   useEffect(() => {
-    const t = setInterval(() => setI((x) => (x + 1) % POLICIES.length), 2600)
-    return () => clearInterval(t)
+    const tm = setInterval(() => setI((x) => (x + 1) % POLICIES.length), 2600)
+    return () => clearInterval(tm)
   }, [])
   const p = POLICIES[i]
   const items = useMemo(() => SIM_COLORS.map((c) => ({ color: c, lit: p.test(c) })), [p])
   return (
     <main className="wrap">
-      <h1 className="headline">규칙 한 줄을 바꾸면,<br />이 방의 휴대폰이 켜졌다 꺼져요</h1>
-      <p className="sub">점 하나가 이 방에 있는 휴대폰 한 대예요. 밝은 점은 이 규칙을 통과해서 자기 정보를 볼 수 있는 휴대폰이고, 어두운 점은 가려진 휴대폰이에요.</p>
-      <p className="rule">지금 규칙: <b>{p.label}</b></p>
+      <LangSwitch lang={lang} setLang={setLang} />
+      <h1 className="headline">{t('headline').split('\n').map((l, k) => <span key={k}>{l}<br /></span>)}</h1>
+      <p className="sub">{t('sub')}</p>
+      <p className="rule">{t('rule')}: <b>{t(p.label)}</b></p>
       <Dots items={items} />
-      <p className="count" aria-live="polite">{items.filter((d) => d.lit).length} / {items.length}대가 켜져 있어요</p>
+      <p className="count" aria-live="polite">{t('count', { n: items.filter((d) => d.lit).length, m: items.length })}</p>
       <code className="sql">{sqlLine(p.using)}</code>
-      <p className="note">위 한 줄이 Supabase의 RLS(행 단위 보안) 정책이에요. 이 줄만 바꾸면 앱 코드는 그대로인데 누가 무엇을 볼 수 있는지가 바뀌어요.</p>
-      <a className="btn" href="#/join" aria-label="휴대폰으로 이 방에 들어가기">내 휴대폰도 이 방에 넣어 보기</a>
-      <p className="note">위 점은 연출용 모의 데이터예요. 직접 들어오면 진짜 한 줄이 되고, 무대에서 규칙을 바꿀 때 내 휴대폰이 켜졌다 꺼져요.</p>
+      <p className="note">{t('sqlnote')}</p>
+      <a className="btn" href="#/join">{t('join')}</a>
+      <p className="note">{t('mock')}</p>
+      <section className="tutorial">
+        <h2>{t('tutTitle')}</h2>
+        <ol>
+          <li>{t('tut1')}</li>
+          <li>{t('tut2')}</li>
+          <li>{t('tut3')}</li>
+        </ol>
+      </section>
     </main>
   )
 }
 
 function Join() {
+  const { lang, setLang, t } = useLang()
   const [color, setColor] = useState<Color | null>(null)
   const [lit, setLit] = useState<boolean | null>(null)
   const [policy, setPolicy] = useState<Policy>(POLICIES[0])
@@ -94,11 +116,12 @@ function Join() {
   if (!color) {
     return (
       <main className="wrap">
-        <h1 className="title">당신의 색을 고르세요</h1>
-        <p className="sub">고르면 이 방의 한 줄이 됩니다.</p>
+        <LangSwitch lang={lang} setLang={setLang} />
+        <h1 className="title">{t('pickTitle')}</h1>
+        <p className="sub">{t('pickSub')}</p>
         <div className="picker">
           {COLORS.map((c) => (
-            <button key={c} className="swatch" style={{ background: COLOR_HEX[c], color: c === 'white' ? '#111' : '#fff' }} onClick={() => join(c)}>{COLOR_KO[c]}</button>
+            <button key={c} className="swatch" style={{ background: COLOR_HEX[c], color: c === 'white' ? '#111' : '#fff' }} onClick={() => join(c)}>{t(c)}</button>
           ))}
         </div>
         {err && <p className="err">{err}</p>}
@@ -108,13 +131,14 @@ function Join() {
   return (
     <main className={lit ? 'phone lit' : 'phone'} style={{ ['--c' as string]: COLOR_HEX[color] }}>
       <p className="sqlsmall">{sqlLine(policy.using)}</p>
-      <h1>{lit ? '내 줄이 보입니다' : '내 줄이 가려졌습니다'}</h1>
-      <p>색: {COLOR_KO[color]} · 현재 규칙: {policy.label}</p>
+      <h1>{lit ? t('seen') : t('hidden')}</h1>
+      <p>{t('colorLine', { c: t(color), p: t(policy.label) })}</p>
     </main>
   )
 }
 
 function Stage() {
+  const { lang, setLang, t } = useLang()
   const pass = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('pass') ?? ''
   const [rows, setRows] = useState<{ color: Color; lit: boolean }[]>([])
   const [policy, setPolicy] = useState<Policy>(POLICIES[0])
@@ -145,15 +169,16 @@ function Stage() {
 
   return (
     <main className="wrap stage">
+      <LangSwitch lang={lang} setLang={setLang} />
       <code className="sql big">{sqlLine(policy.using)}</code>
       <Dots items={rows} />
-      <p className="count big">접속 {rows.length}대, 켜짐 {rows.filter((r) => r.lit).length}대</p>
+      <p className="count big">{t('conn', { m: rows.length, n: rows.filter((r) => r.lit).length })}</p>
       <div className="buttons">
         {POLICIES.map((p) => (
-          <button key={p.name} className={p.name === policy.name ? 'pbtn on' : 'pbtn'} onClick={() => apply(p.name)}>{p.label}</button>
+          <button key={p.name} className={p.name === policy.name ? 'pbtn on' : 'pbtn'} onClick={() => apply(p.name)}>{t(p.label)}</button>
         ))}
       </div>
-      {qr && <div className="qrbox"><img src={qr} alt="join QR" /><p>휴대폰으로 스캔해서 이 방에 들어오세요</p></div>}
+      {qr && <div className="qrbox"><img src={qr} alt="join QR" /><p>{t('scan')}</p></div>}
       {err && <p className="err">{err}</p>}
     </main>
   )
