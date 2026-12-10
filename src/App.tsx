@@ -58,7 +58,11 @@ function Join() {
     const { data: u } = await supabase.auth.getUser()
     if (!u.user) return
     const { data } = await supabase.from('people').select('id').eq('id', u.user.id)
-    setLit(Boolean(data && data.length))
+    const next = Boolean(data && data.length)
+    setLit((prev) => {
+      if (prev !== null && prev !== next && 'vibrate' in navigator) navigator.vibrate(next ? [60] : [30, 40, 30])
+      return next
+    })
   }
 
   const join = async (c: Color) => {
