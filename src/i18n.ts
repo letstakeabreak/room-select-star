@@ -16,7 +16,7 @@ type Dict = Record<string, string>
 const ko: Dict = {
   language: '언어',
   headline: '규칙 한 줄을 바꾸면,\n이 방의 휴대폰이 켜졌다 꺼져요',
-  sub: '점 하나가 이 방에 있는 휴대폰 한 대예요. 밝은 점은 규칙을 통과해서 자기 정보를 볼 수 있는 휴대폰이고, 어두운 점은 가려진 휴대폰이에요.',
+  sub: '점 하나가 이 방의 휴대폰 한 대예요. 밝으면 규칙을 통과한 폰, 어두우면 가려진 폰이에요.',
   rule: '지금 규칙',
   count: '{n} / {m}대가 켜져 있어요',
   sqlnote: '위 한 줄이 Supabase의 RLS(행 단위 보안) 정책이에요. 이 줄만 바꾸면 앱 코드는 그대로인데 누가 무엇을 볼 수 있는지가 바뀌어요.',
@@ -39,7 +39,7 @@ const ko: Dict = {
 const en: Dict = {
   language: 'Language',
   headline: 'Change one rule,\nand the phones in this room light up or go dark',
-  sub: 'Each dot is one phone in this room. A bright dot passes the rule and can read its own row. A dark dot is hidden.',
+  sub: 'Each dot is one phone in this room. Bright means it passes the rule. Dark means it is hidden.',
   rule: 'Current rule',
   count: '{n} / {m} phones are on',
   sqlnote: 'That single line is a Supabase RLS (row level security) policy. Change only this line and the app code stays the same, but who can see what changes.',
@@ -62,7 +62,7 @@ const en: Dict = {
 const ja: Dict = {
   language: '言語',
   headline: 'ルールを1行変えると、\nこの部屋のスマホが点いたり消えたりします',
-  sub: '点1つがこの部屋のスマホ1台です。明るい点はルールを通過して自分の情報を見られるスマホ、暗い点は隠されたスマホです。',
+  sub: '点1つがこの部屋のスマホ1台です。明るい点はルールを通過、暗い点は隠された状態です。',
   rule: '今のルール',
   count: '{n} / {m}台が点灯中',
   sqlnote: '上の1行がSupabaseのRLS(行レベルセキュリティ)ポリシーです。この行だけを変えると、アプリのコードはそのままで誰が何を見られるかが変わります。',
@@ -85,7 +85,7 @@ const ja: Dict = {
 const es: Dict = {
   language: 'Idioma',
   headline: 'Cambia una regla\ny los teléfonos de esta sala se encienden o se apagan',
-  sub: 'Cada punto es un teléfono de esta sala. Un punto brillante cumple la regla y puede leer su propia fila. Un punto oscuro queda oculto.',
+  sub: 'Cada punto es un teléfono de esta sala. Brillante: cumple la regla. Oscuro: está oculto.',
   rule: 'Regla actual',
   count: '{n} / {m} teléfonos encendidos',
   sqlnote: 'Esa única línea es una política RLS (seguridad a nivel de fila) de Supabase. Cambia solo esta línea: el código de la app sigue igual, pero cambia quién puede ver qué.',
@@ -108,7 +108,7 @@ const es: Dict = {
 const zh: Dict = {
   language: '语言',
   headline: '改一条规则，\n这个房间里的手机就会亮起或变暗',
-  sub: '每个点代表这个房间里的一部手机。亮的点通过了规则，可以读取自己的那一行；暗的点则被隐藏。',
+  sub: '每个点代表这个房间里的一部手机。亮表示通过了规则，暗表示被隐藏。',
   rule: '当前规则',
   count: '{n} / {m} 部手机亮着',
   sqlnote: '这一行就是 Supabase 的 RLS（行级安全）策略。只改这一行，应用代码完全不变，但谁能看到什么就变了。',
@@ -131,7 +131,7 @@ const zh: Dict = {
 const fr: Dict = {
   language: 'Langue',
   headline: 'Changez une règle,\net les téléphones de cette salle s’allument ou s’éteignent',
-  sub: 'Chaque point est un téléphone de cette salle. Un point lumineux respecte la règle et peut lire sa propre ligne. Un point sombre est masqué.',
+  sub: 'Chaque point est un téléphone de cette salle. Lumineux : il respecte la règle. Sombre : il est masqué.',
   rule: 'Règle actuelle',
   count: '{n} / {m} téléphones allumés',
   sqlnote: 'Cette seule ligne est une politique RLS (sécurité au niveau des lignes) de Supabase. Changez uniquement cette ligne : le code de l’app reste le même, mais qui voit quoi change.',
