@@ -81,7 +81,7 @@ const ja: Dict = {
 }
 const es: Dict = {
   headline: 'Cambia una regla\ny los teléfonos de esta sala se encienden o se apagan',
-  sub: 'Cada punto es un teléfono de esta sala. Un punto brillante cumple la regla y puede leer su propia fila. Un punto oscuro queda oculto.',
+  sub: 'Cada punto es un teléfono de esta sala. Brillante: cumple la regla. Oscuro: está oculto.',
   rule: 'Regla actual',
   count: '{n} / {m} teléfonos encendidos',
   sqlnote: 'Esa única línea es una política RLS (seguridad a nivel de fila) de Supabase. Cambia solo esta línea: el código de la app sigue igual, pero cambia quién puede ver qué.',
@@ -103,7 +103,7 @@ const es: Dict = {
 }
 const zh: Dict = {
   headline: '改一条规则，\n这个房间里的手机就会亮起或变暗',
-  sub: '每个点代表这个房间里的一部手机。亮的点通过了规则，可以读取自己的那一行；暗的点则被隐藏。',
+  sub: '每个点代表这个房间里的一部手机。亮表示通过了规则，暗表示被隐藏。',
   rule: '当前规则',
   count: '{n} / {m} 部手机亮着',
   sqlnote: '这一行就是 Supabase 的 RLS（行级安全）策略。只改这一行，应用代码完全不变，但谁能看到什么就变了。',
@@ -125,7 +125,7 @@ const zh: Dict = {
 }
 const fr: Dict = {
   headline: 'Changez une règle,\net les téléphones de cette salle s’allument ou s’éteignent',
-  sub: 'Chaque point est un téléphone de cette salle. Un point lumineux respecte la règle et peut lire sa propre ligne. Un point sombre est masqué.',
+  sub: 'Chaque point est un téléphone de cette salle. Lumineux : il respecte la règle. Sombre : il est masqué.',
   rule: 'Règle actuelle',
   count: '{n} / {m} téléphones allumés',
   sqlnote: 'Cette seule ligne est une politique RLS (sécurité au niveau des lignes) de Supabase. Changez uniquement cette ligne : le code de l’app reste le même, mais qui voit quoi change.',
