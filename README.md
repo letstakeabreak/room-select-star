@@ -9,3 +9,6 @@ Supabase Builder Day Seoul 2026-12-10에서 90분 안에 만든 앱입니다.
 - `#/stage`: 정책 버튼 5개와 점 격자, 접속 대수와 켜짐 대수
 
 사용한 Supabase 기능: Auth(익명 로그인), Database(RLS 정책 교체), Realtime
+
+## 정책을 바꾸는 방법
+무대 화면의 버튼은 `apply_policy` 함수를 호출해 `people` 테이블의 `see_room` 정책 using 절을 바꿉니다. 허용된 다섯 가지 식만 쓰고, 무대 비밀번호가 맞아야 실행됩니다.
