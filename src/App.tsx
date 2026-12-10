@@ -146,7 +146,7 @@ function Stage() {
   const [err, setErr] = useState('')
   const [qr, setQr] = useState('')
   useEffect(() => {
-    QRCode.toDataURL(window.location.origin + '/#/join', { margin: 1, width: 180 }).then(setQr)
+    QRCode.toDataURL(window.location.origin + '/#/join', { margin: 1, width: 480 }).then(setQr)
   }, [])
 
   const refresh = async () => {
