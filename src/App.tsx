@@ -61,17 +61,22 @@ function ShareButton({ t }: { t: (k: string) => string }) {
       try { await navigator.share({ title: document.title, text, url }) } catch { /* cancelled */ }
       return
     }
+    let ok = false
     try {
       await navigator.clipboard.writeText(`${text} ${url}`)
+      ok = true
     } catch {
       const ta = document.createElement('textarea')
       ta.value = `${text} ${url}`
       document.body.appendChild(ta)
-      ta.select()
-      document.execCommand('copy')
-      ta.remove()
+      try {
+        ta.select()
+        ok = document.execCommand('copy')
+      } catch { /* copy unsupported */ } finally {
+        ta.remove()
+      }
     }
-    setToast(t('copied'))
+    if (ok) setToast(t('copied'))
   }
   return (
     <>
