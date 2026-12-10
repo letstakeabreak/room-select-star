@@ -1,0 +1,47 @@
+name: Live smoke test
+
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: live-smoke-test
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Check the live deployment
+        id: smoke
+        run: npm run smoke
+      - name: Open a smoke failure issue
+        if: ${{ failure() && steps.smoke.outcome == 'failure' }}
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const title = 'Live deployment smoke test failed';
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              ...context.repo,
+              state: 'open',
+              per_page: 100,
+            });
+            if (issues.some(issue => !issue.pull_request && issue.title === title)) return;
+
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            await github.rest.issues.create({
+              ...context.repo,
+              title,
+              body: `The [smoke test run](${runUrl}) could not verify the landing page and join screen at https://room-select-star.vercel.app. See the run logs for the failing check.`,
+            });

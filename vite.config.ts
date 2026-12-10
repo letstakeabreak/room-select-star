@@ -1,7 +1,17 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
+export default defineConfig(({ command, mode }) => {
+  if (command === 'build') {
+    const env = loadEnv(mode, process.cwd(), 'VITE_SUPABASE_')
+    const missing = ['VITE_SUPABASE_URL', 'VITE_SUPABASE_ANON_KEY']
+      .filter((name) => !env[name]?.trim())
+
+    if (missing.length) {
+      throw new Error(`Missing required Supabase environment variables: ${missing.join(', ')}`)
+    }
+  }
+
+  return { plugins: [react()] }
 })
