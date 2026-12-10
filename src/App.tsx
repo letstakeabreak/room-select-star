@@ -132,7 +132,7 @@ function Join() {
     <main className={lit ? 'phone lit' : 'phone'} style={{ ['--c' as string]: COLOR_HEX[color], ['--on' as string]: color === 'black' ? '#fff' : '#0b0d10' }}>
       <p className="sqlsmall">{sqlLine(policy.using)}</p>
       <span className="lamp" aria-hidden="true" />
-      <h1 role="status" aria-live="polite">{lit ? t('seen') : t('hidden')}</h1>
+      <div role="status" aria-live="polite"><h1>{lit ? t('seen') : t('hidden')}</h1></div>
       <p>{t('colorLine', { c: t(color), p: t(policy.label) })}</p>
     </main>
   )
