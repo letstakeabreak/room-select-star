@@ -16,19 +16,19 @@ function useHash() {
 
 const SIM_COLORS: Color[] = Array.from({ length: 40 }, (_, i) => COLORS[(i * 7 + (i >> 2)) % 4])
 
-function LangSwitch({ lang, setLang }: { lang: string; setLang: (l: Lang) => void }) {
+function LangSwitch({ lang, setLang, label }: { lang: string; setLang: (l: Lang) => void; label: string }) {
   return (
-    <div className="lang">
+    <div className="lang" role="group" aria-label={label}>
       {LANGS.map((l) => (
-        <button key={l.id} lang={l.id} className={l.id === lang ? 'lbtn on' : 'lbtn'} onClick={() => setLang(l.id)}>{l.label}</button>
+        <button key={l.id} lang={l.id} className={l.id === lang ? 'lbtn on' : 'lbtn'} aria-pressed={l.id === lang} aria-label={l.name} title={l.name} onClick={() => setLang(l.id)}>{l.label}</button>
       ))}
     </div>
   )
 }
 
-function Dots({ items }: { items: { color: Color; lit: boolean }[] }) {
+function Dots({ items, label }: { items: { color: Color; lit: boolean }[]; label: string }) {
   return (
-    <div className="dots">
+    <div className="dots" role="img" aria-label={label}>
       {items.map((d, i) => (
         <span key={i} className={d.lit ? 'dot lit' : 'dot'} style={{ ['--c' as string]: COLOR_HEX[d.color] }} />
       ))}
@@ -47,13 +47,13 @@ function Landing() {
   const items = useMemo(() => SIM_COLORS.map((c) => ({ color: c, lit: p.test(c) })), [p])
   return (
     <main className="wrap">
-      <LangSwitch lang={lang} setLang={setLang} />
+      <LangSwitch lang={lang} setLang={setLang} label={t('language')} />
       <h1 className="headline">{t('headline').split('\n').map((l, k) => <span key={k}>{l}<br /></span>)}</h1>
       <p className="sub">{t('sub')}</p>
       <p className="rule">{t('rule')}: <b>{t(p.label)}</b></p>
-      <Dots items={items} />
+      <Dots items={items} label={t('count', { n: items.filter((d) => d.lit).length, m: items.length })} />
       <p className="count" aria-live="polite">{t('count', { n: items.filter((d) => d.lit).length, m: items.length })}</p>
-      <code className="sql">{sqlLine(p.using)}</code>
+      <code className="sql" dir="ltr">{sqlLine(p.using)}</code>
       <p className="note">{t('sqlnote')}</p>
       <a className="btn" href="#/join">{t('join')}</a>
       <p className="note">{t('mock')}</p>
@@ -116,15 +116,15 @@ function Join() {
   if (!color) {
     return (
       <main className="wrap">
-        <LangSwitch lang={lang} setLang={setLang} />
+        <LangSwitch lang={lang} setLang={setLang} label={t('language')} />
         <h1 className="title">{t('pickTitle')}</h1>
         <p className="sub">{t('pickSub')}</p>
         <div className="picker">
           {COLORS.map((c) => (
-            <button key={c} className="swatch" style={{ background: COLOR_HEX[c], color: c === 'white' ? '#111' : '#fff' }} onClick={() => join(c)}>{t(c)}</button>
+            <button key={c} className="swatch" style={{ background: COLOR_HEX[c], color: c === 'white' ? '#111' : '#fff' }} aria-label={t(c)} onClick={() => join(c)}>{t(c)}</button>
           ))}
         </div>
-        {err && <p className="err">{err}</p>}
+        {err && <p className="err" role="alert">{err}</p>}
       </main>
     )
   }
@@ -132,7 +132,7 @@ function Join() {
     <main className={lit ? 'phone lit' : 'phone'} style={{ ['--c' as string]: COLOR_HEX[color], ['--on' as string]: color === 'black' ? '#fff' : '#0b0d10' }}>
       <p className="sqlsmall">{sqlLine(policy.using)}</p>
       <span className="lamp" aria-hidden="true" />
-      <h1>{lit ? t('seen') : t('hidden')}</h1>
+      <h1 role="status" aria-live="polite">{lit ? t('seen') : t('hidden')}</h1>
       <p>{t('colorLine', { c: t(color), p: t(policy.label) })}</p>
     </main>
   )
@@ -170,17 +170,17 @@ function Stage() {
 
   return (
     <main className="wrap stage">
-      <LangSwitch lang={lang} setLang={setLang} />
-      <code className="sql big">{sqlLine(policy.using)}</code>
-      <Dots items={rows} />
-      <p className="count big">{t('conn', { m: rows.length, n: rows.filter((r) => r.lit).length })}</p>
-      <div className="buttons">
+      <LangSwitch lang={lang} setLang={setLang} label={t('language')} />
+      <code className="sql big" dir="ltr" aria-live="polite">{sqlLine(policy.using)}</code>
+      <Dots items={rows} label={t('conn', { m: rows.length, n: rows.filter((r) => r.lit).length })} />
+      <p className="count big" aria-live="polite">{t('conn', { m: rows.length, n: rows.filter((r) => r.lit).length })}</p>
+      <div className="buttons" role="group" aria-label={t('rule')}>
         {POLICIES.map((p) => (
-          <button key={p.name} className={p.name === policy.name ? 'pbtn on' : 'pbtn'} onClick={() => apply(p.name)}>{t(p.label)}</button>
+          <button key={p.name} className={p.name === policy.name ? 'pbtn on' : 'pbtn'} aria-pressed={p.name === policy.name} onClick={() => apply(p.name)}>{t(p.label)}</button>
         ))}
       </div>
-      {qr && <div className="qrbox"><img src={qr} alt="join QR" /><p>{t('scan')}</p></div>}
-      {err && <p className="err">{err}</p>}
+      {qr && <div className="qrbox"><img src={qr} alt={t('scan')} /><p aria-hidden="true">{t('scan')}</p></div>}
+      {err && <p className="err" role="alert">{err}</p>}
     </main>
   )
 }
