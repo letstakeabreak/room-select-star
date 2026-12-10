@@ -28,20 +28,22 @@ function Dots({ items }: { items: { color: Color; lit: boolean }[] }) {
 function Landing() {
   const [i, setI] = useState(0)
   useEffect(() => {
-    const t = setInterval(() => setI((x) => (x + 1) % POLICIES.length), 2200)
+    const t = setInterval(() => setI((x) => (x + 1) % POLICIES.length), 2600)
     return () => clearInterval(t)
   }, [])
   const p = POLICIES[i]
   const items = useMemo(() => SIM_COLORS.map((c) => ({ color: c, lit: p.test(c) })), [p])
   return (
     <main className="wrap">
-      <h1 className="title">SELECT * FROM room</h1>
-      <p className="sub">이 방의 휴대폰은 명단의 한 줄입니다. 규칙 한 줄을 바꾸면 켜지는 휴대폰이 바뀝니다.</p>
-      <code className="sql">{sqlLine(p.using)}</code>
+      <h1 className="headline">규칙 한 줄을 바꾸면,<br />이 방의 휴대폰이 켜졌다 꺼져요</h1>
+      <p className="sub">점 하나가 이 방에 있는 휴대폰 한 대예요. 밝은 점은 이 규칙을 통과해서 자기 정보를 볼 수 있는 휴대폰이고, 어두운 점은 가려진 휴대폰이에요.</p>
+      <p className="rule">지금 규칙: <b>{p.label}</b></p>
       <Dots items={items} />
-      <p className="count" aria-live="polite">{items.filter((d) => d.lit).length} / {items.length}대가 읽을 수 있음</p>
-      <a className="btn" href="#/join" aria-label="휴대폰으로 이 방에 들어가기">내 휴대폰도 이 방에 넣기</a>
-      <p className="note">위 화면은 연출용 모의 데이터입니다. 직접 들어오면 진짜 행이 됩니다.</p>
+      <p className="count" aria-live="polite">{items.filter((d) => d.lit).length} / {items.length}대가 켜져 있어요</p>
+      <code className="sql">{sqlLine(p.using)}</code>
+      <p className="note">위 한 줄이 Supabase의 RLS(행 단위 보안) 정책이에요. 이 줄만 바꾸면 앱 코드는 그대로인데 누가 무엇을 볼 수 있는지가 바뀌어요.</p>
+      <a className="btn" href="#/join" aria-label="휴대폰으로 이 방에 들어가기">내 휴대폰도 이 방에 넣어 보기</a>
+      <p className="note">위 점은 연출용 모의 데이터예요. 직접 들어오면 진짜 한 줄이 되고, 무대에서 규칙을 바꿀 때 내 휴대폰이 켜졌다 꺼져요.</p>
     </main>
   )
 }
