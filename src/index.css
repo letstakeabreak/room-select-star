@@ -49,6 +49,14 @@ body { margin:0; background:var(--bg); color:var(--fg); }
   .dot.lit, .phone.lit .lamp { box-shadow: none; }
   .swatch:active { transform: none; }
 }
+@media (min-width: 900px) and (orientation: landscape) {
+  .wrap.stage { max-width: 1600px; display:grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items:start; }
+  .wrap.stage > * { grid-column: 1; }
+  .wrap.stage > .lang { grid-column: 1 / -1; }
+  .stage .qrbox { grid-column: 2; grid-row: 2 / span 5; position: sticky; top: 24px; margin-top: 0; }
+  .stage .qrbox img { width: clamp(220px, 22vw, 360px); }
+  .stage .qrbox { max-width: clamp(240px, 24vw, 384px); }
+}
 :focus { outline: none; }
 :focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; border-radius: 8px; }
 .phone.lit :focus-visible { outline-color: var(--on); }
