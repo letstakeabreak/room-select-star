@@ -1,32 +1,11 @@
-# React + TypeScript + Vite
+# SELECT * FROM room
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Supabase Builder Day Seoul 2026-12-10에서 90분 안에 만든 앱입니다.
 
-Currently, two official plugins are available:
+이 방에 있는 휴대폰은 데이터베이스의 한 행이 되고, Row Level Security 정책 한 줄을 바꾸면 어떤 휴대폰은 켜지고 어떤 휴대폰은 꺼집니다.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 첫 화면: 로그인 없이 스스로 도는 모의 방 장면
+- `#/join`: 익명 로그인으로 들어와 색을 고르면 이 방의 한 줄이 됩니다
+- `#/stage`: 정책 버튼 5개와 점 격자, 접속 대수와 켜짐 대수
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+사용한 Supabase 기능: Auth(익명 로그인), Database(RLS 정책 교체), Realtime
