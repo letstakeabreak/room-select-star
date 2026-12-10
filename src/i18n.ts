@@ -1,14 +1,20 @@
 import { useEffect, useState } from 'react'
 
-export type Lang = 'ko' | 'en' | 'ja'
-export const LANGS: { id: Lang; label: string }[] = [
-  { id: 'ko', label: '한국어' },
-  { id: 'en', label: 'EN' },
-  { id: 'ja', label: '日本語' },
+export type Lang = 'ko' | 'en' | 'ja' | 'es' | 'zh' | 'fr'
+export const LANGS: { id: Lang; label: string; name: string }[] = [
+  { id: 'ko', label: '한국어', name: '한국어' },
+  { id: 'en', label: 'EN', name: 'English' },
+  { id: 'ja', label: '日本語', name: '日本語' },
+  { id: 'es', label: 'ES', name: 'Español' },
+  { id: 'zh', label: '中文', name: '简体中文' },
+  { id: 'fr', label: 'FR', name: 'Français' },
 ]
+const RTL_LANGS = ['ar', 'he', 'fa', 'ur']
+export const dirOf = (lang: string): 'rtl' | 'ltr' => (RTL_LANGS.includes(lang.split('-')[0]) ? 'rtl' : 'ltr')
 
 type Dict = Record<string, string>
 const ko: Dict = {
+  language: '언어',
   headline: '규칙 한 줄을 바꾸면,\n이 방의 휴대폰이 켜졌다 꺼져요',
   sub: '점 하나가 이 방의 휴대폰 한 대예요. 밝으면 규칙을 통과한 폰, 어두우면 가려진 폰이에요.',
   rule: '지금 규칙',
@@ -32,6 +38,7 @@ const ko: Dict = {
   all: '모두 보임', blk: '검정만', not_black: '검정만 빼고', blue_red: '파랑과 빨강', none: '아무도 안 보임',
 }
 const en: Dict = {
+  language: 'Language',
   headline: 'Change one rule,\nand the phones in this room light up or go dark',
   sub: 'Each dot is one phone in this room. Bright means it passes the rule. Dark means it is hidden.',
   rule: 'Current rule',
@@ -55,6 +62,7 @@ const en: Dict = {
   all: 'Everyone', blk: 'Black only', not_black: 'Everyone but black', blue_red: 'Blue and red', none: 'Nobody',
 }
 const ja: Dict = {
+  language: '言語',
   headline: 'ルールを1行変えると、\nこの部屋のスマホが点いたり消えたりします',
   sub: '点1つがこの部屋のスマホ1台です。明るい点はルールを通過、暗い点は隠された状態です。',
   rule: '今のルール',
@@ -77,7 +85,79 @@ const ja: Dict = {
   black: '黒', white: '白', blue: '青', red: '赤',
   all: '全員', blk: '黒のみ', not_black: '黒以外', blue_red: '青と赤', none: '誰も見えない',
 }
-const DICTS: Record<Lang, Dict> = { ko, en, ja }
+const es: Dict = {
+  language: 'Idioma',
+  headline: 'Cambia una regla\ny los teléfonos de esta sala se encienden o se apagan',
+  sub: 'Cada punto es un teléfono de esta sala. Brillante: cumple la regla. Oscuro: está oculto.',
+  rule: 'Regla actual',
+  count: '{n} / {m} teléfonos encendidos',
+  sqlnote: 'Esa única línea es una política RLS (seguridad a nivel de fila) de Supabase. Cambia solo esta línea: el código de la app sigue igual, pero cambia quién puede ver qué.',
+  join: 'Meter mi teléfono en esta sala',
+  mock: 'Los puntos de arriba son una simulación para la demo. Si entras, te conviertes en una fila real; cuando cambie la regla en el escenario, tu teléfono se encenderá o se apagará.',
+  tutTitle: '¿Primera vez? Pruébalo en 3 pasos',
+  tut1: 'Pulsa el botón de abajo y elige un color. Tu teléfono se convierte en una fila de esta sala.',
+  tut2: 'Cuando cambie la regla en el escenario, tu pantalla se encenderá o se apagará. Encendida significa que la regla te dejó pasar.',
+  tut3: 'Si te gusta, inicia sesión con Supabase en la página de Builder Day y vota.',
+  pickTitle: 'Elige tu color',
+  pickSub: 'Al elegir, te conviertes en una fila de esta sala.',
+  seen: 'Tu fila es visible',
+  hidden: 'Tu fila está oculta',
+  colorLine: 'Color: {c} · Regla: {p}',
+  conn: '{m} conectados, {n} encendidos',
+  live: '{n} teléfonos conectados en vivo ahora',
+  scan: 'Escanea con tu teléfono para entrar en esta sala',
+  black: 'Negro', white: 'Blanco', blue: 'Azul', red: 'Rojo',
+  all: 'Todos', blk: 'Solo negro', not_black: 'Todos menos negro', blue_red: 'Azul y rojo', none: 'Nadie',
+}
+const zh: Dict = {
+  language: '语言',
+  headline: '改一条规则，\n这个房间里的手机就会亮起或变暗',
+  sub: '每个点代表这个房间里的一部手机。亮表示通过了规则，暗表示被隐藏。',
+  rule: '当前规则',
+  count: '{n} / {m} 部手机亮着',
+  sqlnote: '这一行就是 Supabase 的 RLS（行级安全）策略。只改这一行，应用代码完全不变，但谁能看到什么就变了。',
+  join: '把我的手机加入这个房间',
+  mock: '上面的点是演示用的模拟数据。加入后你会成为真实的一行；舞台上规则一变，你的手机就会亮起或变暗。',
+  tutTitle: '第一次来？三步就能体验',
+  tut1: '点击下方按钮并选一个颜色，你的手机就成为这个房间里的一行。',
+  tut2: '舞台上规则改变时，你的屏幕会亮起或变暗。亮起表示规则让你通过了。',
+  tut3: '喜欢的话，请在 Builder Day 页面用 Supabase 账号登录并投票。',
+  pickTitle: '选择你的颜色',
+  pickSub: '选好后，你就成为这个房间里的一行。',
+  seen: '你的行可见',
+  hidden: '你的行已被隐藏',
+  colorLine: '颜色：{c} · 规则：{p}',
+  conn: '已连接 {m} 部，亮起 {n} 部',
+  live: '此刻实时连接的手机：{n} 部',
+  scan: '用手机扫码加入这个房间',
+  black: '黑', white: '白', blue: '蓝', red: '红',
+  all: '所有人', blk: '仅黑色', not_black: '除黑色外', blue_red: '蓝色和红色', none: '没有人',
+}
+const fr: Dict = {
+  language: 'Langue',
+  headline: 'Changez une règle,\net les téléphones de cette salle s’allument ou s’éteignent',
+  sub: 'Chaque point est un téléphone de cette salle. Lumineux : il respecte la règle. Sombre : il est masqué.',
+  rule: 'Règle actuelle',
+  count: '{n} / {m} téléphones allumés',
+  sqlnote: 'Cette seule ligne est une politique RLS (sécurité au niveau des lignes) de Supabase. Changez uniquement cette ligne : le code de l’app reste le même, mais qui voit quoi change.',
+  join: 'Ajouter mon téléphone à cette salle',
+  mock: 'Les points ci-dessus sont simulés pour la démo. Rejoignez la salle et vous devenez une vraie ligne ; quand la règle change sur scène, votre téléphone s’allume ou s’éteint.',
+  tutTitle: 'Première fois ? Essayez en 3 étapes',
+  tut1: 'Appuyez sur le bouton ci-dessous et choisissez une couleur. Votre téléphone devient une ligne de cette salle.',
+  tut2: 'Quand la règle change sur scène, votre écran s’allume ou s’éteint. Allumé signifie que la règle vous laisse passer.',
+  tut3: 'Si ça vous plaît, connectez-vous avec Supabase sur la page Builder Day et votez.',
+  pickTitle: 'Choisissez votre couleur',
+  pickSub: 'Une fois choisie, vous devenez une ligne de cette salle.',
+  seen: 'Votre ligne est visible',
+  hidden: 'Votre ligne est masquée',
+  colorLine: 'Couleur : {c} · Règle : {p}',
+  conn: '{m} connectés, {n} allumés',
+  live: '{n} téléphones connectés en direct',
+  scan: 'Scannez avec votre téléphone pour rejoindre la salle',
+  black: 'Noir', white: 'Blanc', blue: 'Bleu', red: 'Rouge',
+  all: 'Tout le monde', blk: 'Noir uniquement', not_black: 'Tous sauf noir', blue_red: 'Bleu et rouge', none: 'Personne',
+}
+const DICTS: Record<Lang, Dict> = { ko, en, ja, es, zh, fr }
 
 const detect = (): Lang => {
   try {
@@ -85,12 +165,16 @@ const detect = (): Lang => {
     if (saved && DICTS[saved]) return saved
   } catch { /* ignore */ }
   const n = (navigator.language || 'ko').toLowerCase()
-  return n.startsWith('ja') ? 'ja' : n.startsWith('en') ? 'en' : 'ko'
+  const hit = LANGS.find((l) => n.startsWith(l.id))
+  return hit ? hit.id : 'ko'
 }
 
 export function useLang() {
   const [lang, setLangState] = useState<Lang>(detect)
-  useEffect(() => { document.documentElement.lang = lang }, [lang])
+  useEffect(() => {
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang
+    document.documentElement.dir = dirOf(lang)
+  }, [lang])
   const setLang = (l: Lang) => {
     setLangState(l)
     try { localStorage.setItem('lang', l) } catch { /* ignore */ }
